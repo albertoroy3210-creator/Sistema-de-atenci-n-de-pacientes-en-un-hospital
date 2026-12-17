@@ -1,0 +1,1274 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+%------------------------------------------------
+% PAQUETES
+%------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{lmodern}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{tcolorbox}
+\usepackage{ragged2e}
+\usepackage{booktabs}
+\usepackage{array}
+
+\usetikzlibrary{
+    positioning,
+    shapes.geometric,
+    arrows.meta,
+    calc,
+    shadows,
+    backgrounds
+}
+
+%------------------------------------------------
+% PALETA DE COLORES
+%------------------------------------------------
+\definecolor{Fondo}{HTML}{101820}
+\definecolor{Panel}{HTML}{192833}
+\definecolor{PanelDos}{HTML}{223541}
+\definecolor{Turquesa}{HTML}{35D0BA}
+\definecolor{Naranja}{HTML}{FFAD66}
+\definecolor{Blanco}{HTML}{F4F7F9}
+\definecolor{Gris}{HTML}{AAB8C2}
+\definecolor{Verde}{HTML}{8DD9A8}
+\definecolor{Rojo}{HTML}{FF7777}
+
+%------------------------------------------------
+% CONFIGURACIÓN GENERAL
+%------------------------------------------------
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamercolor{normal text}{
+    fg=Blanco,
+    bg=Fondo
+}
+
+\setbeamercolor{frametitle}{
+    fg=Blanco,
+    bg=Fondo
+}
+
+\setbeamercolor{structure}{
+    fg=Turquesa
+}
+
+\setbeamercolor{itemize item}{
+    fg=Turquesa
+}
+
+\setbeamercolor{itemize subitem}{
+    fg=Naranja
+}
+
+\setbeamercolor{block title}{
+    fg=Fondo,
+    bg=Turquesa
+}
+
+\setbeamercolor{block body}{
+    fg=Blanco,
+    bg=Panel
+}
+
+\setbeamersize{
+    text margin left=0.65cm,
+    text margin right=0.65cm
+}
+
+%------------------------------------------------
+% TÍTULOS
+%------------------------------------------------
+\setbeamertemplate{frametitle}{
+    \vspace{0.25cm}
+    \begin{beamercolorbox}[wd=\paperwidth,ht=0.75cm,dp=0.2cm,leftskip=0.65cm]{frametitle}
+        \Large\bfseries\insertframetitle
+    \end{beamercolorbox}
+    \vspace{-0.15cm}
+    \hspace{0.65cm}
+    {\color{Turquesa}\rule{1.2cm}{2pt}}
+    \hspace{0.1cm}
+    {\color{PanelDos}\rule{11.5cm}{0.5pt}}
+}
+
+%------------------------------------------------
+% PIE DE PÁGINA
+%------------------------------------------------
+\setbeamertemplate{footline}{
+    \leavevmode
+    \hbox{
+        \begin{beamercolorbox}[
+            wd=.78\paperwidth,
+            ht=2.8ex,
+            dp=1.2ex,
+            leftskip=0.7cm
+        ]{author in head/foot}
+            \color{Gris}\scriptsize ESTRUCTURAS EN C++ | SISTEMA HOSPITALARIO
+        \end{beamercolorbox}
+        \begin{beamercolorbox}[
+            wd=.22\paperwidth,
+            ht=2.8ex,
+            dp=1.2ex,
+            center
+        ]{date in head/foot}
+            \color{Turquesa}\scriptsize
+            \insertframenumber
+        \end{beamercolorbox}
+    }
+}
+
+%------------------------------------------------
+% CONFIGURACIÓN DE CÓDIGO
+%------------------------------------------------
+\lstdefinestyle{cppstyle}{
+    language=C++,
+    basicstyle=\ttfamily\scriptsize\color{Blanco},
+    keywordstyle=\color{Turquesa}\bfseries,
+    stringstyle=\color{Naranja},
+    commentstyle=\color{Gris}\itshape,
+    numberstyle=\tiny\color{Gris},
+    numbers=left,
+    stepnumber=1,
+    numbersep=7pt,
+    backgroundcolor=\color{Panel},
+    frame=single,
+    rulecolor=\color{PanelDos},
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4,
+    columns=fullflexible,
+    keepspaces=true,
+    xleftmargin=0.2cm,
+    framexleftmargin=0.15cm,
+    aboveskip=0.15cm,
+    belowskip=0.1cm
+}
+
+\lstset{style=cppstyle}
+
+%------------------------------------------------
+% COMANDOS DE DISEÑO
+%------------------------------------------------
+\newcommand{\etiqueta}[1]{
+    {\color{Turquesa}\bfseries\scriptsize #1}
+}
+
+\newcommand{\destacado}[1]{
+    {\color{Naranja}\bfseries #1}
+}
+
+\newcommand{\separador}{
+    {\color{Turquesa}\rule{0.7cm}{2pt}}
+}
+
+\newcommand{\panel}[2]{
+    \begin{tcolorbox}[
+        colback=Panel,
+        colframe=PanelDos,
+        arc=2mm,
+        boxrule=0.6pt,
+        left=3mm,
+        right=3mm,
+        top=2mm,
+        bottom=2mm
+    ]
+        {\color{Turquesa}\bfseries #1}\\[2mm]
+        #2
+    \end{tcolorbox}
+}
+
+%------------------------------------------------
+% INFORMACIÓN
+%------------------------------------------------
+\title{Estructuras en C++}
+\subtitle{Sistema de atención hospitalaria}
+\author{Chambilla Murillo Alberto Roy}
+\institute{Exposición de Curso}
+\date{2026}
+
+%================================================
+\begin{document}
+%================================================
+
+%------------------------------------------------
+% 1. PORTADA
+%------------------------------------------------
+{
+\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+
+\begin{tikzpicture}[remember picture,overlay]
+
+    % Fondo
+    \fill[Fondo] (current page.south west)
+        rectangle (current page.north east);
+
+    % Formas decorativas
+    \fill[Panel] (current page.north east)
+        -- ([xshift=-4.2cm]current page.north east)
+        -- ([xshift=-1cm,yshift=-5cm]current page.north east)
+        -- (current page.east)
+        -- cycle;
+
+    \fill[Turquesa,opacity=0.10]
+        ([xshift=-1.1cm,yshift=-1.1cm]current page.north east)
+        circle (2.8cm);
+
+    \draw[Turquesa,line width=1.5pt,opacity=0.6]
+        ([xshift=-2.1cm,yshift=-2.1cm]current page.north east)
+        circle (1.8cm);
+
+    \draw[Turquesa,line width=1pt,opacity=0.35]
+        ([xshift=-2.1cm,yshift=-2.1cm]current page.north east)
+        circle (2.3cm);
+
+    % Elementos geométricos
+    \foreach \x in {0,...,5}{
+        \foreach \y in {0,...,3}{
+            \fill[Gris,opacity=0.25]
+            ([xshift=-0.5cm-\x*0.35cm,
+              yshift=-4.7cm-\y*0.35cm]current page.north east)
+            circle (1pt);
+        }
+    }
+
+    % Línea lateral
+    \fill[Turquesa]
+        ([xshift=0.7cm]current page.west)
+        rectangle
+        ([xshift=0.78cm]current page.south west);
+
+\end{tikzpicture}
+
+\vspace{0.8cm}
+
+\hspace{0.4cm}
+\begin{minipage}{0.65\textwidth}
+
+    {\color{Turquesa}\bfseries\small EXPOSICIÓN DE CURSO}
+
+    \vspace{0.5cm}
+
+    {\color{Blanco}\fontsize{34}{40}\selectfont
+    \bfseries ESTRUCTURAS\\[0.1cm] EN C++}
+
+    \vspace{0.35cm}
+
+    {\color{Naranja}\Large Sistema de atención hospitalaria}
+
+    \vspace{0.7cm}
+
+    \separador
+
+    \vspace{0.5cm}
+
+    {\color{Gris}\small
+    Aplicación de estructuras, estructuras anidadas,
+    constructores y punteros en un programa de gestión
+    de pacientes.}
+
+    \vspace{1cm}
+
+    {\color{Turquesa}\scriptsize ESTUDIANTE}
+
+    {\color{Blanco}\large Chambilla Murillo Alberto Roy}
+
+    \vspace{0.2cm}
+
+    {\color{Gris}\small 2026}
+
+\end{minipage}
+
+\end{frame}
+}
+
+%------------------------------------------------
+% 2. TEORÍA
+%------------------------------------------------
+\begin{frame}{¿Qué es una estructura en C++?}
+
+\begin{columns}[T,onlytextwidth]
+
+\column{0.52\textwidth}
+
+\etiqueta{CONCEPTO}
+
+\vspace{0.2cm}
+
+Una estructura (`struct`) permite agrupar diferentes
+tipos de datos bajo un mismo nombre.
+
+\vspace{0.35cm}
+
+\panel{Características}{
+\begin{itemize}
+    \item Agrupa información relacionada.
+    \item Permite utilizar distintos tipos de datos.
+    \item Facilita organizar información compleja.
+\end{itemize}
+}
+
+\column{0.43\textwidth}
+
+\centering
+
+\begin{tikzpicture}[
+    nodo/.style={
+        rounded corners=2mm,
+        draw=Turquesa,
+        fill=Panel,
+        minimum width=4.4cm,
+        minimum height=0.65cm,
+        text=Blanco,
+        font=\small
+    }
+]
+
+\node[nodo,fill=Turquesa!20,text=Blanco,
+      minimum height=0.8cm] (p) at (0,0)
+      {\bfseries PACIENTE};
+
+\node[nodo] (a) at (0,-1.1) {Código: int};
+\node[nodo] (b) at (0,-2.0) {Nombre: string};
+\node[nodo] (c) at (0,-2.9) {Edad: int};
+\node[nodo] (d) at (0,-3.8) {Prioridad: string};
+
+\draw[Turquesa,thick] (p.south) -- (a.north);
+\draw[Turquesa,thick] (a.south) -- (b.north);
+\draw[Turquesa,thick] (b.south) -- (c.north);
+\draw[Turquesa,thick] (c.south) -- (d.north);
+
+\end{tikzpicture}
+
+\end{columns}
+
+\end{frame}
+
+%------------------------------------------------
+% 3. APLICACIÓN
+%------------------------------------------------
+\begin{frame}{Aplicación: atención hospitalaria}
+
+\begin{columns}[T]
+
+\column{0.53\textwidth}
+
+\etiqueta{PROBLEMA}
+
+El sistema permite almacenar y consultar información
+de los pacientes que ingresan a un hospital.
+
+\vspace{0.3cm}
+
+\etiqueta{FUNCIONES PRINCIPALES}
+
+\begin{itemize}
+    \item Registrar pacientes.
+    \item Mostrar los registros.
+    \item Buscar mediante un código.
+    \item Consultar la cantidad registrada.
+\end{itemize}
+
+\column{0.42\textwidth}
+
+\begin{tikzpicture}[
+    card/.style={
+        rounded corners=3mm,
+        fill=Panel,
+        draw=PanelDos,
+        minimum width=4.3cm,
+        minimum height=0.9cm,
+        text=Blanco,
+        font=\small
+    }
+]
+
+\node[card] (a) at (0,0) {
+    \textcolor{Turquesa}{\Large\bfseries 01}
+    \quad Registrar paciente
+};
+
+\node[card] (b) at (0,-1.15) {
+    \textcolor{Turquesa}{\Large\bfseries 02}
+    \quad Mostrar pacientes
+};
+
+\node[card] (c) at (0,-2.3) {
+    \textcolor{Turquesa}{\Large\bfseries 03}
+    \quad Buscar paciente
+};
+
+\node[card] (d) at (0,-3.45) {
+    \textcolor{Turquesa}{\Large\bfseries 04}
+    \quad Contar pacientes
+};
+
+\end{tikzpicture}
+
+\end{columns}
+
+\end{frame}
+
+%------------------------------------------------
+% 4. ESTRUCTURA FECHA
+%------------------------------------------------
+\begin{frame}[fragile]{Primera estructura: Fecha}
+
+\begin{columns}[T]
+
+\column{0.57\textwidth}
+
+\begin{lstlisting}
+struct Fecha {
+    int dia;
+    int mes;
+    int anio;
+};
+\end{lstlisting}
+
+\vspace{0.3cm}
+
+\panel{¿Qué representa?}{
+Almacena la fecha en la que se registra
+un paciente, separando el día, el mes
+y el año.
+}
+
+\column{0.39\textwidth}
+
+\etiqueta{DATOS ALMACENADOS}
+
+\vspace{0.25cm}
+
+\begin{tikzpicture}[
+    dato/.style={
+        rounded corners=2mm,
+        fill=Panel,
+        draw=Turquesa,
+        minimum width=3.4cm,
+        minimum height=0.85cm,
+        text=Blanco,
+        font=\small
+    }
+]
+
+\node[dato] (a) at (0,0) {
+    \textbf{dia} \quad int
+};
+
+\node[dato] (b) at (0,-1.1) {
+    \textbf{mes} \quad int
+};
+
+\node[dato] (c) at (0,-2.2) {
+    \textbf{anio} \quad int
+};
+
+\end{tikzpicture}
+
+\end{columns}
+
+\end{frame}
+
+%------------------------------------------------
+% 5. ESTRUCTURA PACIENTE
+%------------------------------------------------
+\begin{frame}[fragile]{Estructura principal: Paciente}
+
+\begin{columns}[T]
+
+\column{0.62\textwidth}
+
+\begin{lstlisting}
+struct Paciente {
+    int codigo;
+    string nombre;
+    int edad;
+    string motivo;
+    string prioridad;
+    Fecha fecha;
+};
+\end{lstlisting}
+
+\column{0.34\textwidth}
+
+\panel{Estructura anidada}{
+La variable `fecha` utiliza otra
+estructura: `Fecha`.
+
+\vspace{0.2cm}
+
+Así, una estructura puede contener
+como miembro a otra estructura.
+}
+
+\end{columns}
+
+\vspace{0.3cm}
+
+\begin{center}
+\begin{tikzpicture}[
+    box/.style={
+        rounded corners=2mm,
+        draw=Turquesa,
+        fill=Panel,
+        text=Blanco,
+        minimum width=2.5cm,
+        minimum height=0.65cm,
+        font=\small
+    }
+]
+
+\node[box,fill=Turquesa!20] (p) at (0,0) {\bfseries Paciente};
+
+\node[box] (a) at (-3,-1.1) {codigo};
+\node[box] (b) at (0,-1.1) {nombre};
+\node[box] (c) at (3,-1.1) {edad};
+
+\node[box] (d) at (-1.5,-2.2) {motivo};
+\node[box] (e) at (1.5,-2.2) {prioridad};
+
+\node[box,draw=Naranja] (f) at (0,-3.3) {
+    \textcolor{Naranja}{fecha: Fecha}
+};
+
+\draw[Turquesa] (p.south) -- (a.north);
+\draw[Turquesa] (p.south) -- (b.north);
+\draw[Turquesa] (p.south) -- (c.north);
+\draw[Turquesa] (p.south) -- (d.north);
+\draw[Turquesa] (p.south) -- (e.north);
+\draw[Naranja,thick] (p.south) -- (f.north);
+
+\end{tikzpicture}
+\end{center}
+
+\end{frame}
+
+%------------------------------------------------
+% 6. CONSTRUCTOR
+%------------------------------------------------
+\begin{frame}[fragile]{Constructor de Paciente}
+
+\begin{columns}[T]
+
+\column{0.61\textwidth}
+
+\begin{lstlisting}
+Paciente() {
+    codigo = 0;
+    nombre = "";
+    edad = 0;
+    motivo = "";
+    prioridad = "";
+    fecha = {0, 0, 0};
+}
+\end{lstlisting}
+
+\column{0.35\textwidth}
+
+\panel{¿Para qué sirve?}{
+Inicializa los atributos cuando se
+crea un objeto de tipo `Paciente`.
+
+Evita que sus campos comiencen
+con valores indeterminados.
+}
+
+\end{columns}
+
+\vspace{0.45cm}
+
+\etiqueta{ESTADO INICIAL DEL OBJETO}
+
+\begin{center}
+\begin{tabular}{c|c}
+\textcolor{Gris}{Atributo} & \textcolor{Gris}{Valor inicial}\\
+\hline
+Código & 0\\
+Nombre & Vacío\\
+Edad & 0\\
+Motivo & Vacío\\
+Prioridad & Vacío\\
+Fecha & 0 / 0 / 0
+\end{tabular}
+\end{center}
+
+\end{frame}
+
+%------------------------------------------------
+% 7. ARREGLO DE ESTRUCTURAS
+%------------------------------------------------
+\begin{frame}[fragile]{Arreglo de estructuras}
+
+\begin{columns}[T]
+
+\column{0.56\textwidth}
+
+\begin{lstlisting}
+const int MAX_PACIENTES = 100;
+
+Paciente pacientes[MAX_PACIENTES];
+
+int cantidad = 0;
+\end{lstlisting}
+
+\panel{Funcionamiento}{
+Se crea un arreglo capaz de almacenar
+hasta 100 objetos de tipo `Paciente`.
+
+La variable `cantidad` controla cuántos
+pacientes han sido registrados.
+}
+
+\column{0.4\textwidth}
+
+\centering
+
+\begin{tikzpicture}[
+    celda/.style={
+        draw=Turquesa,
+        fill=Panel,
+        rounded corners=1mm,
+        minimum width=0.7cm,
+        minimum height=0.8cm,
+        text=Blanco,
+        font=\scriptsize
+    }
+]
+
+\foreach \i in {0,...,4}{
+    \node[celda] at (\i*0.85,0) {\i};
+}
+
+\node[text=Gris,font=\scriptsize] at (2,-0.8)
+{Arreglo de pacientes};
+
+\node[text=Turquesa,font=\small\bfseries] at (2,-1.5)
+{100 posiciones};
+
+\draw[Turquesa,thick,->] (2,-1.2) -- (2,-0.95);
+
+\end{tikzpicture}
+
+\end{columns}
+
+\end{frame}
+
+%------------------------------------------------
+% 8. REGISTRAR PACIENTE
+%------------------------------------------------
+\begin{frame}[fragile]{Registro de pacientes}
+
+\begin{columns}[T]
+
+\column{0.6\textwidth}
+
+\begin{lstlisting}
+void registrarPaciente(
+    Paciente pacientes[],
+    int &cantidad
+) {
+    if (cantidad >= MAX_PACIENTES) {
+        cout << "ya no se pueden registrar mas";
+        return;
+    }
+
+    Paciente nuevo;
+
+    cout << "codigo: ";
+    cin >> nuevo.codigo;
+}
+\end{lstlisting}
+
+\column{0.36\textwidth}
+
+\panel{Primera parte}{
+1. Comprueba que exista espacio.
+
+2. Crea un objeto temporal llamado
+`nuevo`.
+
+3. Solicita el código del paciente.
+}
+
+\end{columns}
+
+\vspace{0.25cm}
+
+\etiqueta{IMPORTANTE}
+
+El objeto `nuevo` utiliza el constructor de `Paciente`
+para iniciar sus atributos.
+
+\end{frame}
+
+%------------------------------------------------
+% 9. VALIDACIÓN Y DATOS
+%------------------------------------------------
+\begin{frame}[fragile]{Validación y captura de información}
+
+\begin{columns}[T]
+
+\column{0.62\textwidth}
+
+\begin{lstlisting}
+for (int i = 0; i < cantidad; i++) {
+    if (pacientes[i].codigo == nuevo.codigo) {
+        cout << "error: el codigo ya existe";
+        return;
+    }
+}
+
+cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+getline(cin, nuevo.nombre);
+cin >> nuevo.edad;
+
+cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+getline(cin, nuevo.motivo);
+getline(cin, nuevo.prioridad);
+
+cin >> nuevo.fecha.dia;
+cin >> nuevo.fecha.mes;
+cin >> nuevo.fecha.anio;
+\end{lstlisting}
+
+\column{0.34\textwidth}
+
+\panel{¿Qué realiza?}{
+Comprueba que el código no esté
+repetido.
+
+\vspace{0.15cm}
+
+Después captura los datos personales,
+el motivo, la prioridad y la fecha
+de registro.
+}
+
+\end{columns}
+
+\end{frame}
+
+%------------------------------------------------
+% 10. ASIGNACIÓN DE ESTRUCTURAS
+%------------------------------------------------
+\begin{frame}[fragile]{Asignación de estructuras}
+
+\begin{columns}[T]
+
+\column{0.57\textwidth}
+
+\begin{lstlisting}
+pacientes[cantidad] = nuevo;
+
+cantidad++;
+
+cout << "paciente registrado correctamente";
+\end{lstlisting}
+
+\column{0.39\textwidth}
+
+\panel{¿Qué sucede?}{
+El objeto `nuevo` se copia en la
+posición disponible del arreglo.
+
+Después se incrementa `cantidad`
+para registrar un nuevo elemento.
+}
+
+\end{columns}
+
+\vspace{0.55cm}
+
+\begin{center}
+\begin{tikzpicture}[
+    nodo/.style={
+        rounded corners=2mm,
+        draw=Turquesa,
+        fill=Panel,
+        minimum width=2.7cm,
+        minimum height=0.85cm,
+        text=Blanco,
+        font=\small
+    }
+]
+
+\node[nodo] (a) at (0,0) {nuevo};
+\node[nodo] (b) at (5,0) {pacientes[cantidad]};
+
+\draw[-{Stealth[length=3mm]},Turquesa,line width=1.5pt]
+    (a.east) -- node[above,text=Naranja,font=\scriptsize]
+    {Asignación} (b.west);
+
+\end{tikzpicture}
+\end{center}
+
+\end{frame}
+
+%------------------------------------------------
+% 11. MOSTRAR PACIENTES
+%------------------------------------------------
+\begin{frame}[fragile]{Mostrar pacientes registrados}
+
+\begin{columns}[T]
+
+\column{0.62\textwidth}
+
+\begin{lstlisting}
+void mostrarPacientes(
+    const Paciente pacientes[],
+    int cantidad
+) {
+    if (cantidad == 0) {
+        cout << "no hay pacientes registrados";
+        return;
+    }
+
+    for (int i = 0; i < cantidad; i++) {
+        cout << pacientes[i].codigo << endl;
+        cout << pacientes[i].nombre << endl;
+        cout << pacientes[i].edad << endl;
+        cout << pacientes[i].motivo << endl;
+        cout << pacientes[i].prioridad << endl;
+
+        cout << pacientes[i].fecha.dia << "/";
+        cout << pacientes[i].fecha.mes << "/";
+        cout << pacientes[i].fecha.anio << endl;
+    }
+}
+\end{lstlisting}
+
+\column{0.34\textwidth}
+
+\panel{Funcionamiento}{
+Recorre el arreglo desde la primera
+posición hasta la última registrada.
+
+Muestra los datos de cada paciente,
+incluyendo su fecha.
+}
+
+\end{columns}
+
+\end{frame}
+
+%------------------------------------------------
+% 12. BUSCAR PACIENTE
+%------------------------------------------------
+\begin{frame}[fragile]{Búsqueda de pacientes}
+
+\begin{columns}[T]
+
+\column{0.6\textwidth}
+
+\begin{lstlisting}
+int codigo;
+bool encontrado = false;
+
+cout << "ingrese el codigo: ";
+cin >> codigo;
+
+for (int i = 0; i < cantidad; i++) {
+    const Paciente *p = &pacientes[i];
+
+    if (p->codigo == codigo) {
+        cout << p->nombre << endl;
+        cout << p->edad << endl;
+        cout << p->motivo << endl;
+        cout << p->prioridad << endl;
+        encontrado = true;
+        break;
+    }
+}
+\end{lstlisting}
+
+\column{0.36\textwidth}
+
+\panel{Proceso}{
+Solicita un código y recorre
+los pacientes registrados.
+
+Cuando encuentra coincidencia,
+muestra la información y finaliza
+la búsqueda.
+}
+
+\end{columns}
+
+\end{frame}
+
+%------------------------------------------------
+% 13. PUNTERO A ESTRUCTURA
+%------------------------------------------------
+\begin{frame}[fragile]{Puntero a una estructura}
+
+\begin{columns}[T]
+
+\column{0.58\textwidth}
+
+\begin{lstlisting}
+const Paciente *p = &pacientes[i];
+
+if (p->codigo == codigo) {
+    cout << p->nombre;
+    cout << p->edad;
+}
+\end{lstlisting}
+
+\column{0.38\textwidth}
+
+\panel{Concepto clave}{
+El puntero `p` almacena la dirección
+de un paciente del arreglo.
+
+El operador `->` permite acceder
+a sus miembros mediante el puntero.
+}
+
+\end{columns}
+
+\vspace{0.5cm}
+
+\begin{center}
+\begin{tikzpicture}[
+    nodo/.style={
+        rounded corners=2mm,
+        fill=Panel,
+        draw=Turquesa,
+        minimum width=3cm,
+        minimum height=0.9cm,
+        text=Blanco,
+        font=\small
+    }
+]
+
+\node[nodo] (p) at (0,0) {Puntero p};
+
+\node[nodo] (a) at (5,0) {pacientes[i]};
+
+\draw[-{Stealth[length=3mm]},Naranja,line width=1.5pt]
+    (p.east) -- node[above,text=Naranja,font=\scriptsize]
+    {Dirección de memoria} (a.west);
+
+\end{tikzpicture}
+\end{center}
+
+\end{frame}
+
+%------------------------------------------------
+% 14. CONTAR PACIENTES
+%------------------------------------------------
+\begin{frame}[fragile]{Cantidad de pacientes registrados}
+
+\begin{columns}[T]
+
+\column{0.58\textwidth}
+
+\begin{lstlisting}
+void cantidadPacientes(int cantidad) {
+    cout << "total de pacientes registrados: "
+         << cantidad << endl;
+}
+\end{lstlisting}
+
+\column{0.38\textwidth}
+
+\panel{Propósito}{
+Muestra el número total de pacientes
+que se encuentran registrados
+en el sistema.
+}
+
+\end{columns}
+
+\vspace{0.5cm}
+
+\begin{center}
+\begin{tikzpicture}
+\node[
+    rounded corners=3mm,
+    fill=Panel,
+    draw=Turquesa,
+    line width=1pt,
+    minimum width=5cm,
+    minimum height=1.5cm
+] {
+    \begin{minipage}{4.5cm}
+        \centering
+        {\color{Gris}\scriptsize TOTAL REGISTRADO}\\[2mm]
+        {\color{Turquesa}\fontsize{27}{30}\selectfont
+        \bfseries cantidad}
+    \end{minipage}
+};
+\end{tikzpicture}
+\end{center}
+
+\end{frame}
+
+%------------------------------------------------
+% 15. MENÚ PRINCIPAL
+%------------------------------------------------
+\begin{frame}[fragile]{Menú principal del sistema}
+
+\begin{columns}[T]
+
+\column{0.58\textwidth}
+
+\begin{lstlisting}
+do {
+    cout << "SISTEMA DE ATENCION HOSPITALARIA\n";
+    cout << "1. registrar paciente\n";
+    cout << "2. mostrar pacientes\n";
+    cout << "3. buscar paciente\n";
+    cout << "4. cantidad de pacientes\n";
+    cout << "5. salir\n";
+
+    cout << "seleccione una opcion: ";
+    cin >> opcion;
+
+} while (opcion != 5);
+\end{lstlisting}
+
+\column{0.38\textwidth}
+
+\panel{Estructura repetitiva}{
+El menú se ejecuta mediante un
+ciclo `do-while`.
+
+Permite realizar distintas operaciones
+hasta que el usuario seleccione
+la opción 5.
+}
+
+\end{columns}
+
+\end{frame}
+
+%------------------------------------------------
+% 16. SWITCH
+%------------------------------------------------
+\begin{frame}[fragile]{Control de opciones con switch}
+
+\begin{columns}[T]
+
+\column{0.62\textwidth}
+
+\begin{lstlisting}
+switch (opcion) {
+    case 1:
+        registrarPaciente(pacientes, cantidad);
+        break;
+
+    case 2:
+        mostrarPacientes(pacientes, cantidad);
+        break;
+
+    case 3:
+        buscarPaciente(pacientes, cantidad);
+        break;
+
+    case 4:
+        cantidadPacientes(cantidad);
+        break;
+
+    case 5:
+        cout << "saliendo del sistema";
+        break;
+
+    default:
+        cout << "opcion no valida";
+}
+\end{lstlisting}
+
+\column{0.34\textwidth}
+
+\panel{Distribución}{
+Cada opción del menú ejecuta una
+función específica.
+
+El bloque `default` controla las
+opciones que no son válidas.
+}
+
+\end{columns}
+
+\end{frame}
+
+%------------------------------------------------
+% 17. FLUJO DEL SISTEMA
+%------------------------------------------------
+\begin{frame}{Funcionamiento general}
+
+\centering
+
+\begin{tikzpicture}[
+    nodo/.style={
+        rounded corners=2mm,
+        draw=Turquesa,
+        fill=Panel,
+        text=Blanco,
+        minimum width=3cm,
+        minimum height=0.7cm,
+        font=\small
+    },
+    flecha/.style={
+        -{Stealth[length=2.5mm]},
+        color=Turquesa,
+        thick
+    }
+]
+
+\node[nodo,fill=Turquesa!20] (inicio) at (0,0)
+    {\textbf{Inicio}};
+
+\node[nodo] (menu) at (0,-1.2)
+    {Mostrar menú};
+
+\node[nodo] (registro) at (-4,-2.8)
+    {Registrar paciente};
+
+\node[nodo] (mostrar) at (-1.3,-2.8)
+    {Mostrar pacientes};
+
+\node[nodo] (buscar) at (1.5,-2.8)
+    {Buscar paciente};
+
+\node[nodo] (contar) at (4.3,-2.8)
+    {Contar pacientes};
+
+\node[nodo,draw=Naranja] (salir) at (0,-4.4)
+    {\textcolor{Naranja}{Salir del sistema}};
+
+\draw[flecha] (inicio) -- (menu);
+
+\draw[flecha] (menu) -- (registro);
+\draw[flecha] (menu) -- (mostrar);
+\draw[flecha] (menu) -- (buscar);
+\draw[flecha] (menu) -- (contar);
+
+\draw[flecha] (registro.south) -- ++(0,-0.45) -| (salir.north);
+\draw[flecha] (mostrar.south) -- ++(0,-0.45) -| (salir.north);
+\draw[flecha] (buscar.south) -- ++(0,-0.45) -| (salir.north);
+\draw[flecha] (contar.south) -- ++(0,-0.45) -| (salir.north);
+
+\end{tikzpicture}
+
+\vspace{0.15cm}
+
+{\color{Gris}\scriptsize
+El usuario puede seleccionar una operación y regresar al menú
+hasta elegir la opción de salida.}
+
+\end{frame}
+
+%------------------------------------------------
+% 18. CONCLUSIONES
+%------------------------------------------------
+\begin{frame}{Conclusiones}
+
+\begin{columns}[T]
+
+\column{0.48\textwidth}
+
+\panel{Estructuras}{
+Permiten organizar los datos de
+los pacientes en un solo tipo
+de dato.
+}
+
+\panel{Estructuras anidadas}{
+La estructura `Fecha` se incorpora
+dentro de `Paciente` para organizar
+la información del registro.
+}
+
+\column{0.48\textwidth}
+
+\panel{Constructores y punteros}{
+El constructor inicializa los datos
+y los punteros permiten acceder
+a los miembros de una estructura.
+}
+
+\panel{Aplicación práctica}{
+El programa integra el registro,
+la consulta, la búsqueda y el
+conteo de pacientes.
+}
+
+\end{columns}
+
+\end{frame}
+
+%------------------------------------------------
+% 19. CIERRE
+%------------------------------------------------
+{
+\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+
+\begin{tikzpicture}[remember picture,overlay]
+
+    \fill[Fondo] (current page.south west)
+        rectangle (current page.north east);
+
+    \fill[Panel]
+        (current page.south east)
+        -- ([xshift=-4cm]current page.south east)
+        -- ([xshift=-1cm,yshift=4cm]current page.south east)
+        -- (current page.east)
+        -- cycle;
+
+    \fill[Turquesa,opacity=0.12]
+        ([xshift=-1.5cm,yshift=1.5cm]current page.east)
+        circle (2.5cm);
+
+    \draw[Turquesa,line width=1.5pt,opacity=0.6]
+        ([xshift=-1.5cm,yshift=1.5cm]current page.east)
+        circle (1.6cm);
+
+\end{tikzpicture}
+
+\vspace{1.6cm}
+
+\begin{center}
+
+{\color{Turquesa}\bfseries\small EXPOSICIÓN DE CURSO}
+
+\vspace{0.5cm}
+
+{\color{Blanco}\fontsize{32}{38}\selectfont
+\bfseries ¡GRACIAS!}
+
+\vspace{0.4cm}
+
+{\color{Naranja}\Large Estructuras en C++}
+
+\vspace{0.6cm}
+
+{\color{Gris}\normalsize
+Sistema de atención hospitalaria}
+
+\vspace{1.1cm}
+
+\separador
+
+\vspace{0.5cm}
+
+{\color{Blanco}\small
+Chambilla Murillo Alberto Roy}
+
+\end{center}
+
+\end{frame}
+}
+
+%================================================
+\end{document}
+```
